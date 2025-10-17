@@ -6,7 +6,7 @@ echo "=========================================="
 echo ""
 
 # 检查是否已有服务在运行
-if pgrep -f "python.*app.py" > /dev/null; then
+if pgrep -f "python3.*app.py" > /dev/null; then
     echo "警告: 检测到服务已在运行"
     echo "如需重启，请先运行: ./stop_service.sh"
     exit 1
@@ -17,13 +17,13 @@ mkdir -p logs
 
 # 启动服务
 echo "正在启动Flask主服务..."
-nohup python app.py > logs/flask_main.log 2>&1 &
+nohup python3 app.py > logs/flask_main.log 2>&1 &
 
 echo "等待服务启动..."
 sleep 5
 
 # 检查服务状态
-if pgrep -f "python.*app.py" > /dev/null; then
+if pgrep -f "python3.*app.py" > /dev/null; then
     echo "✓ Flask主服务已启动"
     
     # 等待Streamlit应用启动
