@@ -996,13 +996,15 @@
             // 向所有运行中的应用发送搜索请求（通过刷新iframe传递参数）
             let totalRunning = 0;
             const ports = { insight: 8501, media: 8502, query: 8503 };
+            // 使用当前页面的hostname而不是localhost，以支持云服务器部署
+            const hostname = window.location.hostname;
             
             Object.keys(appStatus).forEach(app => {
                 if (appStatus[app] === 'running' && preloadedIframes[app]) {
                     totalRunning++;
                     
-                    // 构建搜索URL
-                    const searchUrl = `http://localhost:${ports[app]}?query=${encodeURIComponent(query)}&auto_search=true`;
+                    // 构建搜索URL，使用当前hostname
+                    const searchUrl = `http://${hostname}:${ports[app]}?query=${encodeURIComponent(query)}&auto_search=true`;
                     console.log(`向 ${app} 发送搜索请求: ${searchUrl}`);
                     
                     // 直接更新主iframe的src来传递搜索参数
@@ -1203,10 +1205,12 @@
             
             const ports = { insight: 8501, media: 8502, query: 8503 };
             const content = document.getElementById('embeddedContent');
+            // 使用当前页面的hostname而不是localhost，以支持云服务器部署
+            const hostname = window.location.hostname;
             
             for (const [app, port] of Object.entries(ports)) {
                 const iframe = document.createElement('iframe');
-                iframe.src = `http://localhost:${port}`;
+                iframe.src = `http://${hostname}:${port}`;
                 iframe.style.width = '100%';
                 iframe.style.height = '100%';
                 iframe.style.border = 'none';

@@ -328,6 +328,7 @@ def start_streamlit_app(app_name, script_path, port):
             sys.executable, '-m', 'streamlit', 'run',
             script_path,
             '--server.port', str(port),
+            '--server.address', '0.0.0.0',  # 监听所有网络接口，支持云服务器部署
             '--server.headless', 'true',
             '--browser.gatherUsageStats', 'false',
             # '--logger.level', 'debug',  # 增加日志详细程度
@@ -720,7 +721,7 @@ if __name__ == '__main__':
     
     try:
         # 启动Flask应用
-        socketio.run(app, host='0.0.0.0', port=5000, debug=False)
+        socketio.run(app, host='0.0.0.0', port=7012, debug=False)
     except KeyboardInterrupt:
         print("\n正在关闭应用...")
         cleanup_processes()
